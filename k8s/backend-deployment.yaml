@@ -1,0 +1,33 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campusfix-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: campusfix-backend
+  template:
+    metadata:
+      labels:
+        app: campusfix-backend
+    spec:
+      containers:
+        - name: campusfix-backend
+          image: jaipareek/campusfix-backend:v1
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+            - name: DB_HOST
+              value: "host.docker.internal"
+            - name: DB_USER
+              value: "root"
+            - name: DB_PASSWORD
+              value: password
+            - name: DB_NAME
+              value: "campusfix"
+            - name: DB_PORT
+              value: "3306"
